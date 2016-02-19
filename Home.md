@@ -8,7 +8,7 @@ Install and use contrail-test or contrail-test-ci
 -------------------------------------------------
 
 A script provided (install.sh) to install both contrail-test-ci as well as contrail-test.
-::
+```
     $ ./install.sh -h
 
     Install or do docker build of Contrail-test and contrail-test-ci
@@ -70,6 +70,7 @@ A script provided (install.sh) to install both contrail-test-ci as well as contr
             -u http://nodei16/contrail-install-packages_2.21-105~juno_all.deb \
             --fab-artifact /tmp/contrail-fabric-utils.tar.gz contrail-test
 
+```
 
 Once it is installed, one should copy testbed.py to /opt/contrail/utils/fabfile/testbeds (or any custom fab path in which
 case, one have to provide --contrail-fab-path while running run_tests.sh). Now just go to /opt/contrail-test
@@ -84,8 +85,7 @@ Here is how I run contrail-test after Install it.
 2. cd /opt/contrail-test
 3. run ./run_tests.sh with appropriate parameters
 
-::
-
+```
     $ cd /opt/contrail-test
     $ ./run_tests.sh -h
     Usage: ./run_tests.sh [OPTION]...
@@ -223,13 +223,14 @@ Here is how I run contrail-test after Install it.
     scripts.discovery_regression.test_discovery.TestDiscovery.test_agents_connected_to_dns_service
     scripts.discovery_regression.test_discovery.TestDiscovery.test_cleanup
     scripts.discovery_regression.test_discovery.TestDiscovery.test_control_nodes_connected_to_collector_service
-
+```
 
 
 Docker build
 ------------
 There is a script (install.sh) which build docker containers for both contrail-test-ci as well as contrail-test.
-::
+
+```
     $ ./install.sh docker-build -h
 
     Build Contrail-test and contrail-test-ci docker container
@@ -271,47 +272,59 @@ There is a script (install.sh) which build docker containers for both contrail-t
       $ ./install.sh docker-build --test-repo https://github.com/hkumarmk/contrail-test --test-ref working
             --ci-repo https://$GITUSER:$GITPASS@github.com/juniper/contrail-test-ci -e /tmp/export2
             -u ssh://nodei16/var/cache/artifacts/contrail-install-packages_2.21-105~juno_all.deb contrail-test
+```
 
+* Docker build with artifacts
 
-- Docker build with artifacts
-
-  ``./install.sh docker-build -c --ci-artifact /tmp/contrail-test-ci.tar.gz \
+```
+ $ ./install.sh docker-build -c --ci-artifact /tmp/contrail-test-ci.tar.gz \
         -u http://nodei16/contrail-install-packages_2.21-105~juno_all.deb \
-        --fab-artifact /tmp/contrail-fabric-utils.tar.gz contrail-test-ci``
+        --fab-artifact /tmp/contrail-fabric-utils.tar.gz contrail-test-ci
+```
 
-- Docker build with combination of artifacts and git refs
+* Docker build with combination of artifacts and git refs
 
-  ``./install.sh docker-build --test-ref 1890b36 --ci-artifact /tmp/contrail-test-ci.tar.gz \
+```
+  $ ./install.sh docker-build --test-ref 1890b36 --ci-artifact /tmp/contrail-test-ci.tar.gz \
         -u http://nodei16/contrail-install-packages_2.21-105~juno_all.deb \
-        --fab-artifact /tmp/contrail-fabric-utils.tar.gz contrail-test-ci``
+        --fab-artifact /tmp/contrail-fabric-utils.tar.gz contrail-test-ci
+```
 
-- Build and export to /export/docker/contrail-test-ci/
+* Build and export to /export/docker/contrail-test-ci/
 
-  ``./install.sh docker-build --test-ref 1890b36 --ci-artifact /tmp/contrail-test-ci.tar.gz \
+```
+  ./install.sh docker-build --test-ref 1890b36 --ci-artifact /tmp/contrail-test-ci.tar.gz \
         -u http://nodei16/contrail-install-packages_2.21-105~juno_all.deb \
-        --fab-artifact /tmp/contrail-fabric-utils.tar.gz contrail-test-ci -e /export/docker/contrail-test-ci/``
+        --fab-artifact /tmp/contrail-fabric-utils.tar.gz contrail-test-ci -e /export/docker/contrail-test-ci/
+
+```
 
 Docker Container Execution
 --------------------------
 
 - Load docker image from /export/docker/contrail-test-ci/contrail-test-ci-juno-2.21-105.tar.gz
 
+```
 $ docker load < /export/docker/contrail-test-ci/contrail-test-ci-juno-2.21-105.tar.gz
 
+```
 - Execute docker container
   
   it run contrail-test ci tests and log the console. The console output may be captured at later point by running
   "docker logs [-f] <container id>".
 
+```
 $ docker run -v /opt/contrail/utils/fabfile/testbeds/testbed.py:/opt/contrail/utils/fabfile/testbeds/testbed.py \
     -t contrail-test-ci-juno:2.21-105
-
+```
 - Execute the container with logs saved in specific location
 
   The logs will be saved under /export/logs/contrail-test-ci/ on docker host.
-::
+
+```
   $ docker run -v /opt/contrail/utils/fabfile/testbeds/testbed.py:/opt/contrail/utils/fabfile/testbeds/testbed.py \
     -v /export/logs/contrail-test-ci/:/contrail-test/logs -t contrail-test-ci-juno:2.21-105
+```
 
 contrail-test.sh
 ----------------
