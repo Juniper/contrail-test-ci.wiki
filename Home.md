@@ -1,8 +1,16 @@
-=================
 contrail ci tests
 =================
 
 This repo contain contrail ci tests and other common tools and libraries to run contrail-test.
+
+## Table of contents
+* [Install and use contrail-test or contrail-test-ci](#install-and-use-contrail-test-or-contrail-test-ci)
+* [Docker Build](#docker-build)
+* [Docker Container Execution](#docker-container-execution)
+* [Other Tools](#other-tools)
+  * [contrail-test.sh](#contrail-testsh)
+  * [tools/tenent_cleaner.py](#toolstenent_cleanerpy)
+
 
 ## Install and use contrail-test or contrail-test-ci
 
@@ -323,12 +331,13 @@ $ docker run -v /opt/contrail/utils/fabfile/testbeds/testbed.py:/opt/contrail/ut
   $ docker run -v /opt/contrail/utils/fabfile/testbeds/testbed.py:/opt/contrail/utils/fabfile/testbeds/testbed.py \
     -v /export/logs/contrail-test-ci/:/contrail-test/logs -t contrail-test-ci-juno:2.21-105
 ```
+## Other Tools
 
-## contrail-test.sh
+### contrail-test.sh
 
 This is a helper script to manage (run/rebuild/list) contrail-test/contrail-test-ci container
 
-## tools/tenent_cleaner.py
+### tools/tenent_cleaner.py
 
 This script can be used to cleanup tenant data. This can be run after testrun to make sure tenant is clean.
 ```
