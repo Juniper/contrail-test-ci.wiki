@@ -335,7 +335,7 @@ $ docker run -v /opt/contrail/utils/fabfile/testbeds/testbed.py:/opt/contrail/ut
 
 ### testrunner.sh
 
-This is a helper script to manage (run/rebuild/list) contrail-test/contrail-test-ci container
+This is a helper script to manage (run/rebuild/list) contrail-test/contrail-test-ci container.
 
 ```
 
@@ -389,6 +389,8 @@ Successfully Loaded the image http://nodei16/docker-image-contrail-test-juno-3.0
 
 ```
 * Run contrail-test-ci using testrunner
+
+This will help running the contrail-test containers without learning docker commands. Also this script will help to save the data out of the contrail-test into the host. It saves logs, reports, testbed.py, and contrail-test code itself out of contrail-test container to said directory (provided using --run-path).
 
 ```
 
@@ -450,6 +452,17 @@ fatal: Not a git repository (or any of the parent directories): .git
 2016-02-26 10:36:36:352560: [root@10.204.217.88] run: hostname
 2016-02-26 10:36:36:352826: [root@10.204.217.88] out: harishku-vm1
 2016-02-26 10:36:36:374782: [root@10.204.217.88] out: 
+
+```
+
+The above testrun may create below directory structure under run_path directory in the host
+
+```
+# ls ~/contrail-test-runs/
+2016_02_25_11_29_59  2016_02_25_11_31_44  2016_02_25_11_33_31  2016_02_25_11_33_40  2016_02_25_12_02_15  2016_02_25_13_06_20  2016_02_26_16_06_33  2016_02_26_16_10_07  2016_02_26_16_17_43
+
+# ls ~/contrail-test-runs/2016_02_25_12_02_15
+contrail-test  logs  reports  testbed.py
 
 ```
 
