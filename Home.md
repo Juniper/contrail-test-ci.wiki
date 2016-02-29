@@ -339,6 +339,7 @@ $ docker run -v /opt/contrail/utils/fabfile/testbeds/testbed.py:/opt/contrail/ut
 ### testrunner.sh
 
 This is a helper script to manage (run/rebuild/list) contrail-test/contrail-test-ci container.
+Before running the script, one must install docker on the host. Please refer the docker installation document for docker install instructions (https://docs.docker.com/engine/installation/).
 
 ```
 
