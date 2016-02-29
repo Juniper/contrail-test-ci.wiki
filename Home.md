@@ -5,8 +5,8 @@ This repo contain contrail ci tests and other common tools and libraries to run 
 
 ## Table of contents
 * [Install contrail-test-ci](#install-contrail-test-ci)
-* [Docker Build](#docker-build)
-* [Docker Container Execution](#docker-container-execution)
+* [Container Build](#container-build)
+* [Contrail-test-ci Container Execution](#contrail-test-ci-container-execution)
   * [Using testrunner.sh](#using-testrunnersh)
   * [Manually using docker commands](#manually-run-contrail-test-ci-using-docker-commands)
 * [Other Tools](#other-tools)
@@ -86,7 +86,7 @@ Here is how I run contrail-test-ci after Install it.
 2. cd /opt/contrail-test
 3. run ./run_ci.sh with appropriate parameters
 
-## Docker build
+## Container build
 
 There is a script (install.sh) which build docker containers for both contrail-test-ci.
 
@@ -147,7 +147,7 @@ There is a script (install.sh) which build docker containers for both contrail-t
 
 ```
 
-## Docker Container Execution
+## Contrail-test-ci Container Execution
 
 Before running docker, one must install docker on the host. Please refer the docker installation document for docker install instructions (https://docs.docker.com/engine/installation/).
 
