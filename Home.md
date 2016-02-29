@@ -309,6 +309,8 @@ There is a script (install.sh) which build docker containers for both contrail-t
 
 ## Docker Container Execution
 
+Before running docker, one must install docker on the host. Please refer the docker installation document for docker install instructions (https://docs.docker.com/engine/installation/).
+
 - Load docker image from /export/docker/contrail-test-ci/contrail-test-ci-juno-2.21-105.tar.gz
 
 ```
