@@ -4,7 +4,7 @@ contrail ci tests
 This repo contain contrail ci tests and other common tools and libraries to run contrail-test.
 
 ## Table of contents
-* [Install and use contrail-test-ci](#install-and-use-contrail-test-ci)
+* [Install contrail-test-ci](#install-contrail-test-ci)
 * [Docker Build](#docker-build)
 * [Docker Container Execution](#docker-container-execution)
   * [Using testrunner.sh](#using-testrunnersh)
@@ -14,7 +14,7 @@ This repo contain contrail ci tests and other common tools and libraries to run 
 * [Email the report](#email-the-report)
 
 
-## Install and use contrail-test-ci
+## Install contrail-test-ci
 
 A script provided (install.sh) to install contrail-test-ci.
 ```
