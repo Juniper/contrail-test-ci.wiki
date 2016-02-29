@@ -4,7 +4,7 @@ contrail ci tests
 This repo contain contrail ci tests and other common tools and libraries to run contrail-test.
 
 ## Table of contents
-* [Install and use contrail-test or contrail-test-ci](#install-and-use-contrail-test-or-contrail-test-ci)
+* [Install and use contrail-test-ci](#install-and-use-contrail-test-ci)
 * [Docker Build](#docker-build)
 * [Docker Container Execution](#docker-container-execution)
 * [Other Tools](#other-tools)
@@ -13,9 +13,9 @@ This repo contain contrail ci tests and other common tools and libraries to run 
 * [Email the report](#email-the-report)
 
 
-## Install and use contrail-test or contrail-test-ci
+## Install and use contrail-test-ci
 
-A script provided (install.sh) to install both contrail-test-ci as well as contrail-test.
+A script provided (install.sh) to install contrail-test-ci.
 ```
     $ ./install.sh -h
 
@@ -57,9 +57,7 @@ A script provided (install.sh) to install both contrail-test-ci as well as contr
 
      Example:
 
-        ./install.sh install --test-repo https://github.com/hkumarmk/contrail-test --test-ref working
-        --ci-repo https://$GITUSER:$GITPASS@github.com/juniper/contrail-test-ci -e /tmp/export2
-        -u http://nodei16/contrail-install-packages_2.21-105~juno_all.deb contrail-test
+        $ ./install.sh install --ci-repo https://$GITUSER:$GITPASS@github.com/juniper/contrail-test-ci -e /tmp/export2 -u http://nodei16/contrail-install-packages_2.21-105~juno_all.deb contrail-test-ci
 
         $ export SSHUSER=user1 SSHPASS=password
         $ ./install.sh install --test-repo https://github.com/hkumarmk/contrail-test --test-ref working
@@ -68,15 +66,9 @@ A script provided (install.sh) to install both contrail-test-ci as well as contr
 
     - Install with artifacts
 
-      ./install.sh install --ci-artifact /tmp/contrail-test-ci.tar.gz \
+      $ ./install.sh install --ci-artifact /tmp/contrail-test-ci.tar.gz \
             -u http://nodei16/contrail-install-packages_2.21-105~juno_all.deb \
-            --fab-artifact /tmp/contrail-fabric-utils.tar.gz contrail-test-ci # Just use contrail-test as last argument to install contrail-test
-
-    - combination of artifacts and git refs
-
-      ./install.sh install --test-ref 1890b36 --ci-artifact /tmp/contrail-test-ci.tar.gz \
-            -u http://nodei16/contrail-install-packages_2.21-105~juno_all.deb \
-            --fab-artifact /tmp/contrail-fabric-utils.tar.gz contrail-test
+            --fab-artifact /tmp/contrail-fabric-utils.tar.gz contrail-test-ci 
 
 ```
 
@@ -87,161 +79,20 @@ and run run_tests.sh as they have done before.
 NOTE: No need to run any fab tasks like setup_testenv or anything. Running run_tests.sh will read testbed.py and build
  required files to run the tests (like sanity_params.ini, sanity_testbed.json).
 
-Here is how I run contrail-test after Install it.
+Here is how I run contrail-test-ci after Install it.
 
 1. Copy testbed.py to /opt/contrail/utils/fabfile/testbeds/
 2. cd /opt/contrail-test
-3. run ./run_tests.sh with appropriate parameters
-
-```
-    $ cd /opt/contrail-test
-    $ ./run_tests.sh -h
-    Usage: ./run_tests.sh [OPTION]...
-    Run Contrail test suite
-
-      -V, --virtual-env        Always use virtualenv.  Install automatically if not present
-      -N, --no-virtual-env     Don't use virtualenv.  Run tests in local environment
-      -n, --no-site-packages   Isolate the virtualenv from the global Python environment
-      -f, --force              Force a clean re-build of the virtual environment. Useful when dependencies have been added.
-      -u, --update             Update the virtual environment with any newer package versions
-      -U, --upload             Upload test logs
-      -s, --sanity             Only run sanity tests
-      -t, --parallel           Run testr in parallel
-      -C, --config             Config file location
-      -h, --help               Print this usage message
-      -d, --debug              Run tests with testtools instead of testr. This allows you to use PDB
-      -l, --logging            Enable logging
-      -L, --logging-config     Logging config file location.  Default is logging.conf
-      -m, --send-mail          Send the report at the end
-      -F, --features           Only run tests from features listed
-      -T, --tags               Only run tests taged with tags
-      -c, --concurrency        Number of threads to be spawned
-      --contrail-fab-path      Contrail fab path, default to /opt/contrail/utils
-      -- [TESTROPTIONS]        After the first '--' you can pass arbitrary arguments to testr
-
-    $ ./run_tests.sh
-    [localhost] local: git branch
-    fatal: Not a git repository (or any of the parent directories): .git
-
-    2016-02-09 10:25:35:568148: Warning: local() encountered an error (return code 128) while executing 'git branch'
-    2016-02-09 10:25:35:568148:
-    2016-02-09 10:25:35:568148: 2016-02-09 10:25:35:561571: [root@10.204.217.88] run: cat /opt/contrail/contrail_packages/VERSION
-    2016-02-09 10:25:35:568437: [root@10.204.217.88] out: BUILDID=2709
-    2016-02-09 10:25:36:714451: [root@10.204.217.88] out:
-    2016-02-09 10:25:36:714859:
-    2016-02-09 10:25:36:719259: [localhost] local: git branch
-    fatal: Not a git repository (or any of the parent directories): .git
-
-    2016-02-09 10:25:36:726339: Warning: local() encountered an error (return code 128) while executing 'git branch'
-    2016-02-09 10:25:36:726339:
-    2016-02-09 10:25:36:726339: 2016-02-09 10:25:36:719675: [root@10.204.217.88] run: cat /opt/contrail/contrail_packages/VERSION
-    2016-02-09 10:25:36:726615: [root@10.204.217.88] out: BUILDID=2709
-    2016-02-09 10:25:36:777523: [root@10.204.217.88] out:
-    2016-02-09 10:25:36:777781:
-    2016-02-09 10:25:36:778033: [root@10.204.217.88] run: hostname
-    2016-02-09 10:25:36:778463: [root@10.204.217.88] out: harishku-vm1
-    2016-02-09 10:25:36:832563: [root@10.204.217.88] out:
-    2016-02-09 10:25:36:832820:
-    2016-02-09 10:25:36:833036: [root@10.204.217.88] run: hostname
-    2016-02-09 10:25:36:833272: [root@10.204.217.88] out: harishku-vm1
-    2016-02-09 10:25:36:884548: [root@10.204.217.88] out:
-    2016-02-09 10:25:36:884789:
-    2016-02-09 10:25:36:885041: [root@10.204.217.88] run: hostname
-    2016-02-09 10:25:36:885263: [root@10.204.217.88] out: harishku-vm1
-    2016-02-09 10:25:36:969527: [root@10.204.217.88] out:
-    2016-02-09 10:25:36:969768:
-    2016-02-09 10:25:36:974452: [root@10.204.217.90] run: hostname
-    2016-02-09 10:25:36:974680: [root@10.204.217.90] out: harishku-vm3
-    2016-02-09 10:25:37:708216: [root@10.204.217.90] out:
-    2016-02-09 10:25:37:708449:
-    2016-02-09 10:25:37:708709: [root@10.204.217.88] run: hostname
-    2016-02-09 10:25:37:708983: [root@10.204.217.88] out: harishku-vm1
-    2016-02-09 10:25:37:729606: [root@10.204.217.88] out:
-    2016-02-09 10:25:37:729832:
-    2016-02-09 10:25:37:730082: [root@10.204.217.89] run: hostname
-    2016-02-09 10:25:37:730289: [root@10.204.217.89] out: localhost
-    2016-02-09 10:25:38:520887: [root@10.204.217.89] out:
-    2016-02-09 10:25:38:521179:
-    2016-02-09 10:25:38:521440: [root@10.204.217.90] run: hostname
-    2016-02-09 10:25:38:521712: [root@10.204.217.90] out: harishku-vm3
-    2016-02-09 10:25:38:542269: [root@10.204.217.90] out:
-    2016-02-09 10:25:38:542559:
-    2016-02-09 10:25:38:542855: [root@10.204.217.88] run: hostname
-    2016-02-09 10:25:38:543112: [root@10.204.217.88] out: harishku-vm1
-    2016-02-09 10:25:38:589205: [root@10.204.217.88] out:
-    2016-02-09 10:25:38:589499:
-    2016-02-09 10:25:38:589721: [root@10.204.217.89] run: hostname
-    2016-02-09 10:25:38:590029: [root@10.204.217.89] out: localhost
-    2016-02-09 10:25:38:611151: [root@10.204.217.89] out:
-    2016-02-09 10:25:38:611428:
-    2016-02-09 10:25:38:616572: [root@10.204.217.90] run: hostname
-    2016-02-09 10:25:38:616852: [root@10.204.217.90] out: harishku-vm3
-    2016-02-09 10:25:38:639135: [root@10.204.217.90] out:
-    2016-02-09 10:25:38:639500:
-    2016-02-09 10:25:38:639774: [root@10.204.217.129] run: hostname
-    2016-02-09 10:25:38:640058: [root@10.204.217.129] out: nodei17
-    2016-02-09 10:25:38:965649: [root@10.204.217.129] out:
-    2016-02-09 10:25:38:965880:
-    2016-02-09 10:25:38:968799: Python 2.7.6
-    no match
-    Reversed (or previously applied) patch detected!  Skipping patch.
-    1 out of 1 hunk ignored
-    + echo 'Validating if test discovery passes in scripts/ and serial_scripts'
-    Validating if test discovery passes in scripts/ and serial_scripts
-    + echo ''
-
-    + GIVEN_TEST_PATH=
-    + export PYTHONPATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/opt/contrail-test/scripts:/opt/contrail-test/fixtures
-    + PYTHONPATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/opt/contrail-test/scripts:/opt/contrail-test/fixtures
-    + export OS_TEST_PATH=./scripts
-    + OS_TEST_PATH=./scripts
-    + testr list-tests
-    running=OS_STDOUT_CAPTURE=${OS_STDOUT_CAPTURE:-1} \
-    OS_STDERR_CAPTURE=${OS_STDERR_CAPTURE:-1} \
-    OS_TEST_TIMEOUT=${OS_TEST_TIMEOUT:-6000} \
-    ${PYTHON:-python} -m subunit.run discover -t ./ ${OS_TEST_PATH:-./scripts} --list
-    scripts.analytics.test_analytics.AnalyticsTestSanity.test_bgprouter_uve_for_xmpp_and_bgp_peer_count
-    scripts.analytics.test_analytics.AnalyticsTestSanity.test_colector_uve_module_sates
-    scripts.analytics.test_analytics.AnalyticsTestSanity.test_config_node_uve_states
-    scripts.analytics.test_analytics.AnalyticsTestSanity.test_contrail_alarms[sanity,vcenter]
-    scripts.analytics.test_analytics.AnalyticsTestSanity.test_contrail_status[sanity,vcenter]
-    scripts.analytics.test_analytics.AnalyticsTestSanity.test_message_table
-    scripts.analytics.test_analytics.AnalyticsTestSanity.test_verify_hrefs
-    scripts.analytics.test_analytics.AnalyticsTestSanity1.test_stats_tables
-    scripts.analytics.test_analytics.AnalyticsTestSanity1.test_verify__bgp_router_uve_up_xmpp_and_bgp_count
-    scripts.analytics.test_analytics.AnalyticsTestSanity1.test_verify_bgp_peer_uve
-    scripts.analytics.test_analytics.AnalyticsTestSanity2.runTest
-    scripts.analytics.test_analytics.AnalyticsTestSanity3.test_contrail_database_status[sanity,vcenter]
-    scripts.analytics.test_analytics.AnalyticsTestSanity3.test_db_nodemgr_status[sanity,vcenter]
-    scripts.analytics.test_analytics.AnalyticsTestSanity3.test_db_purge[sanity,vcenter]
-    scripts.analytics.test_analytics.AnalyticsTestSanity3.test_verify_generator_collector_connections[sanity,vcenter]
-    scripts.analytics.test_analytics.AnalyticsTestSanity3.test_verify_generator_connections_to_collector_node[sanity,vcenter]
-    scripts.analytics.test_analytics.AnalyticsTestSanity3.test_verify_process_status_agent[sanity,vcenter]
-    scripts.analytics.test_analytics.AnalyticsTestSanity3.test_verify_process_status_analytics_node[sanity,vcenter]
-    scripts.analytics.test_analytics.AnalyticsTestSanity3.test_verify_process_status_config[sanity,vcenter]
-    scripts.analytics.test_analytics.AnalyticsTestSanity3.test_verify_process_status_control_node[sanity,vcenter]
-    scripts.analytics.test_analytics_basic.AnalyticsBasicTestSanity.test_verify_object_logs[ci_sanity,sanity,vcenter]
-    scripts.ceilometer_tests.test_ceilometer.CeilometerTest.test_resources_by_admin_tenant
-    scripts.ceilometer_tests.test_ceilometer.CeilometerTest.test_resources_by_user_tenant
-    scripts.ceilometer_tests.test_ceilometer.CeilometerTest.test_sample_floating_ip_transmit_packets[sanity]
-    scripts.discovery_regression.test_discovery.TestDiscovery.test_ApiServer_subscribed_to_collector_service
-    scripts.discovery_regression.test_discovery.TestDiscovery.test_Schema_subscribed_to_collector_service
-    scripts.discovery_regression.test_discovery.TestDiscovery.test_ServiceMonitor_subscribed_to_collector_service
-    scripts.discovery_regression.test_discovery.TestDiscovery.test_agents_connected_to_collector_service[sanity,vcenter]
-    scripts.discovery_regression.test_discovery.TestDiscovery.test_agents_connected_to_dns_service
-    scripts.discovery_regression.test_discovery.TestDiscovery.test_cleanup
-    scripts.discovery_regression.test_discovery.TestDiscovery.test_control_nodes_connected_to_collector_service
-```
-
+3. run ./run_ci.sh with appropriate parameters
 
 ## Docker build
 
-There is a script (install.sh) which build docker containers for both contrail-test-ci as well as contrail-test.
+There is a script (install.sh) which build docker containers for both contrail-test-ci.
 
 ```
     $ ./install.sh docker-build -h
 
-    Build Contrail-test and contrail-test-ci docker container
+    Build contrail-test-ci docker container
 
     Usage: ./install.sh docker-build [OPTIONS] (contrail-test|contrail-test-ci)
 
@@ -272,14 +123,11 @@ There is a script (install.sh) which build docker containers for both contrail-t
 
      Example:
 
-      $ ./install.sh docker-build --test-repo https://github.com/hkumarmk/contrail-test --test-ref working
-            --ci-repo https://$GITUSER:$GITPASS@github.com/juniper/contrail-test-ci -e /tmp/export2
-            -u http://nodei16/contrail-install-packages_2.21-105~juno_all.deb contrail-test
+      $ ./install.sh docker-build --ci-repo https://github.com/juniper/contrail-test-ci -e /tmp/export2
+            -u http://nodei16/contrail-install-packages_2.21-105~juno_all.deb contrail-test-ci
 
       $ export SSHUSER=user1 SSHPASS=password
-      $ ./install.sh docker-build --test-repo https://github.com/hkumarmk/contrail-test --test-ref working
-            --ci-repo https://$GITUSER:$GITPASS@github.com/juniper/contrail-test-ci -e /tmp/export2
-            -u ssh://nodei16/var/cache/artifacts/contrail-install-packages_2.21-105~juno_all.deb contrail-test
+      $ ./install.sh docker-build --ci-repo https://$GITUSER:$GITPASS@github.com/juniper/contrail-test-ci -e /tmp/export2 -u ssh://nodei16/var/cache/artifacts/contrail-install-packages_2.21-105~juno_all.deb contrail-test-ci
 ```
 
 * Docker build with artifacts
@@ -289,19 +137,10 @@ There is a script (install.sh) which build docker containers for both contrail-t
         -u http://nodei16/contrail-install-packages_2.21-105~juno_all.deb \
         --fab-artifact /tmp/contrail-fabric-utils.tar.gz contrail-test-ci
 ```
-
-* Docker build with combination of artifacts and git refs
-
-```
-  $ ./install.sh docker-build --test-ref 1890b36 --ci-artifact /tmp/contrail-test-ci.tar.gz \
-        -u http://nodei16/contrail-install-packages_2.21-105~juno_all.deb \
-        --fab-artifact /tmp/contrail-fabric-utils.tar.gz contrail-test-ci
-```
-
 * Build and export to /export/docker/contrail-test-ci/
 
 ```
-  ./install.sh docker-build --test-ref 1890b36 --ci-artifact /tmp/contrail-test-ci.tar.gz \
+  ./install.sh docker-build --ci-artifact /tmp/contrail-test-ci.tar.gz \
         -u http://nodei16/contrail-install-packages_2.21-105~juno_all.deb \
         --fab-artifact /tmp/contrail-fabric-utils.tar.gz contrail-test-ci -e /export/docker/contrail-test-ci/
 
@@ -311,37 +150,14 @@ There is a script (install.sh) which build docker containers for both contrail-t
 
 Before running docker, one must install docker on the host. Please refer the docker installation document for docker install instructions (https://docs.docker.com/engine/installation/).
 
-- Load docker image from /export/docker/contrail-test-ci/contrail-test-ci-juno-2.21-105.tar.gz
+### Using testrunner.sh
+This is a helper script to manage (run/rebuild/list) contrail-test-ci container. 
+
+* Get testrunner.sh from github
 
 ```
-$ docker load < /export/docker/contrail-test-ci/contrail-test-ci-juno-2.21-105.tar.gz
-
-```
-- Execute docker container
-  
-  it run contrail-test ci tests and log the console. The console output may be captured at later point by running
-  "docker logs [-f] <container id>".
-
-```
-$ docker run -v /opt/contrail/utils/fabfile/testbeds/testbed.py:/opt/contrail/utils/fabfile/testbeds/testbed.py \
-    -t contrail-test-ci-juno:2.21-105
-```
-- Execute the container with logs saved in specific location
-
-  The logs will be saved under /export/logs/contrail-test-ci/ on docker host.
-
-```
-  $ docker run -v /opt/contrail/utils/fabfile/testbeds/testbed.py:/opt/contrail/utils/fabfile/testbeds/testbed.py \
-    -v /export/logs/contrail-test-ci/:/contrail-test/logs -t contrail-test-ci-juno:2.21-105
-```
-## Other Tools
-
-### testrunner.sh
-
-This is a helper script to manage (run/rebuild/list) contrail-test/contrail-test-ci container.
-Before running the script, one must install docker on the host. Please refer the docker installation document for docker install instructions (https://docs.docker.com/engine/installation/).
-
-```
+$ wget https://raw.githubusercontent.com/Juniper/contrail-test-ci/master/testrunner.sh
+$ chmod +x ./testrunner.sh
 
 $ ./testrunner.sh -h
 
@@ -403,25 +219,33 @@ This will help running the contrail-test containers without learning docker comm
 Usage: ./testrunner.sh run [OPTIONS] (<image_tag>)
 Run Contrail test suite in docker container
 
-  -f, --feature FEATURE            Features or Tags to test - valid options are sanity, quick_sanity,
-                                            ci_sanity, ci_sanity_WIP, ci_svc_sanity, upgrade, webui_sanity,
-                                            ci_webui_sanity, devstack_sanity, upgrade_only. Default: sanity
-  -p, --run-path RUNPATH           Directory path on the host, in which contrail-test save all the results and other data
-  -s, --shell                      Do not run tests, but leave a shell, this is useful for debugging
-  -r, --rm	                     Remove the container on container exit, by default the container will be kept
+  -p, --run-path RUNPATH           Directory path on the host, in which contrail-test save all the
+                                            results and other data. Default: /root/contrail-test-runs/
+  -s, --shell                      Do not run tests, but leave a shell, this is useful for debugging.
+  -r, --rm	                     Remove the container on container exit, Default: Container will be kept.
   -b, --background                 run the container in background
   -n, --no-color                   Disable output coloring
   -t, --testbed TESTBED            Path to testbed file in the host,
                                             Default: /opt/contrail/utils/fabfile/testbeds/testbed.py
-  -T, --testbed-json TESTBED_JSON  Testbed json file
-  -P, --params-file PARAMS_FILE    Sanity Params ini file
+  -T, --testbed-json TESTBED_JSON  Optional testbed json file.
+  -P, --params-file PARAMS_FILE    Optional Sanity Params ini file
+  -f, --feature FEATURE            Features or Tags to test - valid options are sanity, quick_sanity,
+                                            ci_sanity, ci_sanity_WIP, ci_svc_sanity, upgrade, webui_sanity,
+                                            ci_webui_sanity, devstack_sanity, upgrade_only. Default: sanity
+                                            NOTE: this is only valid for Full contrail-test suite.
 
-NOTE: Any one of testbd or both testbed-json and params-file required
+NOTE: Either testbed.py (-t) or both testbed-json and params-file required
 
 Possitional Parameters:
 
-  <image_tag>        Docker image tag to run
+  <image_tag>        Docker image tag to run (Run "./testrunner.sh list -i" to list all images available)
 
+$ ./testrunner.sh list -i
+
+=========== Images =============
+IMAGE                                              IMAGE ID             VIRTUAL SIZE        
+contrail-test-ci-juno:2.21-105                     36e5be3a22e9         960.9 MB            
+contrail-test-juno:3.0-2709                        ea98ac942d3d         1.019 GB           
 
 # ./testrunner.sh run  contrail-test-ci-juno:2.21-105 
 
@@ -485,7 +309,7 @@ root@80132b7c05a0:/#
 
 ```
 
-* List running contrail-test or contrail-test-ci containers
+* List running contrail-test-ci containers
 
 ```
 # ./testrunner.sh list
@@ -494,16 +318,13 @@ CONTAINER ID        IMAGE                            COMMAND             CREATED
 
 ``` 
 
-* List all contrail-test or contrail-test-ci containers (including all running as well as finished containers)
+* List all contrail-test-ci containers (including all running as well as finished containers)
 
 ```
 # ./testrunner.sh list -a
 CONTAINER ID        IMAGE                            COMMAND             CREATED             STATUS                      PORTS               NAMES
 80132b7c05a0        contrail-test-ci-juno:2.21-105   "/bin/bash"         5 minutes ago       Exited (0) 3 minutes ago                        contrail_test_kkqrdrcn
 9664fea32bd3        contrail-test-ci-juno:2.21-105   "/entrypoint.sh"    8 minutes ago       Up 8 minutes                                    contrail_test_egueqpcv
-7c30d25d1842        2783b6dd356e                     "/bin/bash"         27 hours ago        Exited (0) 25 hours ago                         contrail_test_eqsjwxar
-0bcc35c344ce        2783b6dd356e                     "/entrypoint.sh"    28 hours ago        Exited (0) 27 hours ago                         contrail_test_fqgpzubi
-
 ```
 
 * Rebuild existing container (running or non-running container)
@@ -511,27 +332,29 @@ CONTAINER ID        IMAGE                            COMMAND             CREATED
 ```
 # ./testrunner.sh rebuild -h
 
-Usage: ./testrunner.sh rebuild [OPTIONS]
+Usage: ./testrunner.sh rebuild [OPTIONS] <container id/name>
 Rebuild contrail-test containers
 
-  -f, --feature        Features or Tags to test - valid options are sanity, quick_sanity,
-                                ci_sanity, ci_sanity_WIP, ci_svc_sanity, upgrade, webui_sanity,
-                                ci_webui_sanity, devstack_sanity, upgrade_only. Default: sanity
-  -p, --run-path       Directory path on the host, in which contrail-test save results and other data
-  -s, --shell          Do not run tests, but leave a shell, this is useful for debugging
-  -r, --rm	         Remove the container on container exit, by default the container will be kept
-  -b, --background     run the container in background
-  -n, --no-color       Disable output coloring
+  -p, --run-path RUNPATH           Directory path on the host, in which contrail-test save all the
+                                            results and other data. Default: /root/contrail-test-runs/
+  -s, --shell                      Do not run tests, but leave a shell, this is useful for debugging.
+  -r, --rm	                     Remove the container on container exit, Default: Container will be kept.
+  -b, --background                 run the container in background
+  -n, --no-color                   Disable output coloring
   -t, --testbed TESTBED            Path to testbed file in the host,
                                             Default: /opt/contrail/utils/fabfile/testbeds/testbed.py
-  -T, --testbed-json TESTBED_JSON  Testbed json file
-  -P, --params-file PARAMS_FILE    Sanity Params ini file
+  -T, --testbed-json TESTBED_JSON  Optional testbed json file.
+  -P, --params-file PARAMS_FILE    Optional Sanity Params ini file
+  -f, --feature FEATURE            Features or Tags to test - valid options are sanity, quick_sanity,
+                                            ci_sanity, ci_sanity_WIP, ci_svc_sanity, upgrade, webui_sanity,
+                                            ci_webui_sanity, devstack_sanity, upgrade_only. Default: sanity
+                                            NOTE: this is only valid for Full contrail-test suite.
 
-NOTE: Any one of testbd or both testbed-json and params-file required
+NOTE: Either testbed.py (-t) or both testbed-json and params-file required
 
 Possitional Parameters:
 
-  <container id/name>        ontainer
+  <container id/name>        The container ID or name ( "./testrunner.sh list -ca" to list all containers)
 
 ```
 
@@ -539,10 +362,10 @@ Below code will rebuild an exited container
 
 ```
 
-# ./testrunner.sh rebuild contrail_test_eqsjwxar
- rebuilding container - contrail_test_eqsjwxar
- This process will create an image with the container contrail_test_eqsjwxar
- Creating the image img_contrail_test_eqsjwxar
+# ./testrunner.sh rebuild contrail_test_ci_eqsjwxar
+ rebuilding container - contrail_test_ci_eqsjwxar
+ This process will create an image with the container contrail_test_ci_eqsjwxar
+ Creating the image img_contrail_test_ci_eqsjwxar
 b9fc87f3dc4b7da716f98ed83ba456ba1b3990df737e55f6cbcabeac8d13e578
 
 no match
@@ -565,6 +388,33 @@ OS_TEST_TIMEOUT=${OS_TEST_TIMEOUT:-6000} \
 .............
 
 ```
+
+### Manually run contrail-test-ci using docker commands
+
+- Load docker image from /export/docker/contrail-test-ci/contrail-test-ci-juno-2.21-105.tar.gz
+
+```
+$ docker load < /export/docker/contrail-test-ci/contrail-test-ci-juno-2.21-105.tar.gz
+
+```
+- Execute docker container
+  
+  it run contrail-test ci tests and log the console. The console output may be captured at later point by running
+  "docker logs [-f] <container id>".
+
+```
+$ docker run -v /opt/contrail/utils/fabfile/testbeds/testbed.py:/opt/contrail/utils/fabfile/testbeds/testbed.py \
+    -t contrail-test-ci-juno:2.21-105
+```
+- Execute the container with logs saved in specific location
+
+  The logs will be saved under /export/logs/contrail-test-ci/ on docker host.
+
+```
+  $ docker run -v /opt/contrail/utils/fabfile/testbeds/testbed.py:/opt/contrail/utils/fabfile/testbeds/testbed.py \
+    -v /export/logs/contrail-test-ci/:/contrail-test/logs -t contrail-test-ci-juno:2.21-105
+```
+## Other Tools
 
 ### tools/tenent_cleaner.py
 
