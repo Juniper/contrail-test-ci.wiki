@@ -8,6 +8,7 @@ This repo contain contrail ci tests and other common tools and libraries to run 
 * [Docker Build](#docker-build)
 * [Docker Container Execution](#docker-container-execution)
   * [Using testrunner.sh](#using-testrunnersh)
+  * [Manually using docker commands](#manually-run-contrail-test-ci-using-docker-commands)
 * [Other Tools](#other-tools)
   * [tools/tenent_cleaner.py](#toolstenent_cleanerpy)
 * [Email the report](#email-the-report)
