@@ -1,0 +1,32 @@
+testbed.py
+=========
+
+from fabric.api import env
+
+#Management ip addresses of hosts in the cluster
+
+##ext_routers , MX gateway if any
+
+#Autonomous system number, default 64512
+
+#Host from which the fab commands are triggered to install and provision
+##(in case MOS setup it would be the fuel node)
+
+#Role definition of the hosts., defining control, config , database and compute nodes
+
+#Openstack admin password
+
+#Passwords of each host, including control, config and compute nodes
+
+
+#In Openstack or Contrail High Availability setups.
+##in case of Openstack and Contrail HA setup, need to provide both VirtualIP for both openstack and contrail
+##In case separate control and data, need to provide VIP for both networks for openstack and contrail respectively
+
+#In environments where keystone is deployed outside of Contrail provisioning
+#scripts , you can use the below options
+
+#OPTIONAL SEPARATION OF MANAGEMENT AND CONTROL + DATA and OPTIONAL VLAN INFORMATION
+
+
+Sample TESTBED.PY
