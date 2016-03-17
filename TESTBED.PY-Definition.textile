@@ -1,29 +1,31 @@
-
 from fabric.api import env
 
-#Management ip addresses of hosts in the cluster
+following list of definitions in testbed.py, is required for contrail-test-ci to run
 
-##ext_routers , MX gateway if any
+1. Management ip addresses of hosts in the cluster
 
-#Autonomous system number, default 64512
+2. ext_routers , MX gateway if any
 
-#Host from which the fab commands are triggered to install and provision
+3. Autonomous system number, default 64512
+
+4. Host from which the fab commands are triggered to install and provision
 ##(in case MOS setup it would be the fuel node)
 
-#Role definition of the hosts., defining control, config , database and compute nodes
+5. Role definition of the hosts., defining control, config , database and compute nodes
 
-#Openstack admin password
+6. Openstack admin password
 
-#Passwords of each host, including control, config and compute nodes
+7. Passwords of each host, including control, config and compute nodes
 
 
-#In Openstack or Contrail High Availability setups.
+8. In Openstack or Contrail High Availability setups.
 ##in case of Openstack and Contrail HA setup, need to provide both VirtualIP for both openstack and contrail
 ##In case separate control and data, need to provide VIP for both networks for openstack and contrail respectively
 
-#In environments where keystone is deployed outside of Contrail provisioning
+9. In environments where keystone is deployed outside of Contrail provisioning
 
-#OPTIONAL SEPARATION OF MANAGEMENT AND CONTROL + DATA and OPTIONAL VLAN INFORMATION
+10. OPTIONAL SEPARATION OF MANAGEMENT AND CONTROL + DATA and OPTIONAL VLAN INFORMATION
 
 
+Please refer the following sample file
 "Sample TESTBED.PY":https://github.com/Juniper/contrail-test-ci/wiki/Sample-testbed.py
