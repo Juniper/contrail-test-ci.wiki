@@ -1,5 +1,3 @@
-testbed.py
-===========
 
 from fabric.api import env
 
