@@ -24,7 +24,6 @@ from fabric.api import env
 ##In case separate control and data, need to provide VIP for both networks for openstack and contrail respectively
 
 #In environments where keystone is deployed outside of Contrail provisioning
-#scripts , you can use the below options
 
 #OPTIONAL SEPARATION OF MANAGEMENT AND CONTROL + DATA and OPTIONAL VLAN INFORMATION
 
