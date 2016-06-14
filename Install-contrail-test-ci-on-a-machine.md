@@ -43,11 +43,11 @@ A script provided (install.sh) to install contrail-test-ci.
 
      Example:
 
-        $ ./install.sh install --ci-repo https://$GITUSER:$GITPASS@github.com/juniper/contrail-test-ci -e /tmp/export2 -u http://nodei16/contrail-install-packages_2.21-105~juno_all.deb contrail-test-ci
+        $ ./install.sh install --ci-repo https://github.com/juniper/contrail-test-ci -e /tmp/export2 -u http://nodei16/contrail-install-packages_2.21-105~juno_all.deb contrail-test-ci
 
         $ export SSHUSER=user1 SSHPASS=password
-        $ ./install.sh install --test-repo https://github.com/hkumarmk/contrail-test --test-ref working
-            --ci-repo https://$GITUSER:$GITPASS@github.com/juniper/contrail-test-ci -e /tmp/export2
+        $ ./install.sh install --test-repo https://github.com/juniper/contrail-test --test-ref working
+            --ci-repo https://github.com/juniper/contrail-test-ci -e /tmp/export2
             -u ssh://nodei16/var/cache/artifacts/contrail-install-packages_2.21-105~juno_all.deb contrail-test-ci
 
     - Install with artifacts
