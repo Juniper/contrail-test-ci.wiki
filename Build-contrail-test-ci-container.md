@@ -41,7 +41,7 @@ There is a script (install.sh) which build docker containers for both contrail-t
             -u http://nodei16/contrail-install-packages_2.21-105~juno_all.deb contrail-test-ci
 
       $ export SSHUSER=user1 SSHPASS=password
-      $ ./install.sh docker-build --ci-repo https://$GITUSER:$GITPASS@github.com/juniper/contrail-test-ci -e /tmp/export2 -u ssh://nodei16/var/cache/artifacts/contrail-install-packages_2.21-105~juno_all.deb contrail-test-ci
+      $ ./install.sh docker-build --ci-repo https://github.com/juniper/contrail-test-ci -e /tmp/export2 -u ssh://nodei16/var/cache/artifacts/contrail-install-packages_2.21-105~juno_all.deb contrail-test-ci
 ```
 
 * Docker build with artifacts
