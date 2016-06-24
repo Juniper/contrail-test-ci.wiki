@@ -16,4 +16,4 @@ This repo contain contrail ci tests and other common tools and libraries to run 
 
 ### Known issues
 
-__Contrail-test-ci version 3.0.0.0-2723:__ Need python-ncclient to be installed on all compute nodes in order to run certain test cases.
+Need python-ncclient to be installed on all compute nodes in order to run certain test cases.
