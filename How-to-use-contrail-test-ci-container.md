@@ -94,7 +94,8 @@ Run Contrail test suite in docker container
   -P, --params-file PARAMS_FILE    Optional Sanity Params ini file
   -f, --feature FEATURE            Features or Tags to test - valid options are sanity, quick_sanity,
                                             ci_sanity, ci_sanity_WIP, ci_svc_sanity, upgrade, webui_sanity,
-                                            ci_webui_sanity, devstack_sanity, upgrade_only. Default: sanity
+                                            ci_webui_sanity, devstack_sanity, k8s_sanity, openshift, upgrade_only. 
+                                            Default: sanity
                                             NOTE: this is only valid for Full contrail-test suite.
 
 NOTE: Either testbed.py (-t) or both testbed-json and params-file required
